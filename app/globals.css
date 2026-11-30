@@ -1,26 +1,302 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   Identité « La Mandorle » — tokens de design
+   Source : app/docs/02-charte-graphique.md · lib/content/brand.ts
+   ========================================================================== */
+
+@theme {
+  --color-nuit: #121b33;
+  --color-ceremonie: #24355f;
+  --color-ivoire: #f6f1e7;
+  --color-porcelaine: #fcfaf5;
+  --color-champagne: #d4bc8e;
+  --color-laiton: #80612c;
+  --color-rose: #e8cbc2;
+  --color-pierre: #5e5a54;
+  --color-ligne: #e3d9c6;
+  --color-erreur: #9b2c2c;
+  --color-succes: #2f5d3a;
+
+  --font-sans: var(--font-poppins), Arial, Helvetica, sans-serif;
+
+  --tracking-overline: 0.28em;
+  --tracking-display: -0.015em;
+
+  --ease-mandorle: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-sortie: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --breakpoint-xs: 26rem;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --page-gutter: clamp(1.25rem, 4vw, 3rem);
+  --section-space: clamp(4.5rem, 10vw, 8.5rem);
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ivoire);
+  color: var(--color-nuit);
+  font-family: var(--font-sans);
+  font-feature-settings: "kern", "liga";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--color-rose);
+  color: var(--color-nuit);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-laiton);
+  outline-offset: 3px;
+}
+
+@layer components {
+  .page-shell {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: var(--page-gutter);
+  }
+
+  .section {
+    padding-block: var(--section-space);
+  }
+
+  /* Surtitre : Poppins Medium, capitales espacées, laiton. */
+  .overline {
+    font-size: 0.72rem;
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: var(--tracking-overline);
+    text-transform: uppercase;
+    color: var(--color-laiton);
+  }
+
+  .on-dark .overline,
+  .overline-light {
+    color: var(--color-champagne);
+  }
+
+  /* Titre d'affichage : Poppins Light. */
+  .display {
+    font-weight: 300;
+    letter-spacing: var(--tracking-display);
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  .h-section {
+    font-size: clamp(2rem, 1.4rem + 2.6vw, 3.4rem);
+  }
+
+  .lead {
+    font-size: clamp(1.02rem, 0.96rem + 0.3vw, 1.15rem);
+    line-height: 1.75;
+    color: var(--color-pierre);
+    text-wrap: pretty;
+  }
+
+  .prose-body {
+    font-size: 1rem;
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+
+  /* Filet : un seul trait fin par composition. */
+  .rule {
+    display: block;
+    width: 3rem;
+    height: 1px;
+    background: var(--color-champagne);
+  }
+
+  /* --- Boutons ------------------------------------------------------- */
+  .btn {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.8rem 1.75rem;
+    font-size: 0.86rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    border: 1px solid transparent;
+    transition:
+      background-color 180ms var(--ease-mandorle),
+      color 180ms var(--ease-mandorle),
+      border-color 180ms var(--ease-mandorle);
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  .btn-primary {
+    background: var(--color-nuit);
+    color: var(--color-ivoire);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-ceremonie);
+  }
+
+  .btn-secondary {
+    border-color: color-mix(in srgb, var(--color-nuit) 28%, transparent);
+    color: var(--color-nuit);
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    border-color: var(--color-nuit);
+    background: color-mix(in srgb, var(--color-nuit) 4%, transparent);
+  }
+
+  .on-dark .btn-primary {
+    background: var(--color-ivoire);
+    color: var(--color-nuit);
+  }
+
+  .on-dark .btn-primary:hover:not(:disabled) {
+    background: var(--color-porcelaine);
+  }
+
+  .on-dark .btn-secondary {
+    border-color: color-mix(in srgb, var(--color-ivoire) 40%, transparent);
+    color: var(--color-ivoire);
+  }
+
+  .on-dark .btn-secondary:hover:not(:disabled) {
+    border-color: var(--color-ivoire);
+    background: color-mix(in srgb, var(--color-ivoire) 8%, transparent);
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    transition: text-decoration-color 160ms;
+  }
+
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* --- Formulaires --------------------------------------------------- */
+  .field-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--color-nuit);
+    margin-bottom: 0.45rem;
+  }
+
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.75rem 0.95rem;
+    font-size: 1rem; /* ≥ 16 px : pas de zoom automatique sur iOS */
+    background: var(--color-porcelaine);
+    border: 1px solid var(--color-ligne);
+    color: var(--color-nuit);
+    border-radius: 0;
+    transition: border-color 160ms;
+  }
+
+  .field::placeholder {
+    color: color-mix(in srgb, var(--color-pierre) 70%, transparent);
+  }
+
+  .field:hover {
+    border-color: color-mix(in srgb, var(--color-nuit) 35%, transparent);
+  }
+
+  .field:focus-visible {
+    outline: 2px solid var(--color-laiton);
+    outline-offset: 0;
+    border-color: transparent;
+  }
+
+  .field[aria-invalid="true"] {
+    border-color: var(--color-erreur);
+  }
+
+  .field-hint {
+    margin-top: 0.4rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--color-pierre);
+  }
+
+  .field-error {
+    margin-top: 0.4rem;
+    font-size: 0.82rem;
+    color: var(--color-erreur);
+  }
+
+  .surface {
+    background: var(--color-porcelaine);
+    border: 1px solid var(--color-ligne);
+  }
+}
+
+/* Visually hidden but readable by assistive technologies. */
+.sr-only-focusable:not(:focus):not(:focus-within) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Apparition douce au défilement (sans JavaScript, dégradation gracieuse). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 38%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
