@@ -2,6 +2,7 @@
 
 > **Projet** : site événementiel du mariage religieux d'Élisabeth & Habib
 > **Statut** : plan validé par le propriétaire le 30 novembre 2026
+> **Détails d’origine** : les écarts constatés à la réalisation figurent au journal (section 12) et dans [09-bilan.md](09-bilan.md).
 > **Document de référence** — toute évolution majeure de périmètre doit être consignée ici (section 12, « Journal des décisions »).
 
 ---
@@ -82,7 +83,7 @@ La **mandorle** (vesica) est l'intersection de deux cercles égaux : figure mill
 Détails complets : **`02-charte-graphique.md`** et la charte visuelle `app/docs/charte/charte-graphique.html`.
 
 - **Typographie** : Poppins exclusivement (300, 400, 500, 600 + 300 italique), auto-hébergée via `next/font/local`.
-- **Palette** : Nuit de Lomé `#121B33`, Bleu cérémonie `#24355F`, Ivoire `#F6F1E7`, Porcelaine `#FCFAF5`, Champagne `#D4BC8E`, Laiton `#8A6A32`, Rose poudré `#E8CBC2`, Pierre `#5E5A54`.
+- **Palette** : Nuit de Lomé `#121B33`, Bleu cérémonie `#24355F`, Ivoire `#F6F1E7`, Porcelaine `#FCFAF5`, Champagne `#D4BC8E`, Laiton `#80612C`, Rose poudré `#E8CBC2`, Pierre `#5E5A54`.
 - **Interdits** : dégradés métallisés, halos, ombres dorées, verre dépoli, bordures dorées répétées, animations permanentes.
 
 ## 5. Expériences animées
@@ -130,7 +131,7 @@ Séparation stricte : interface (`app/`, `components/`) / logique métier (`lib/
 | `server-only` | Interdit l'import de modules serveur côté client |
 | `drizzle-kit` (dev) | Migrations |
 | `@playwright/test` (dev) | Rendu de l'affiche (PNG/PDF) + tests E2E |
-| `vitest`, `@electric-sql/pglite`, `@electric-sql/pglite-socket` (dev) | Tests et base PostgreSQL locale sans installation |
+| `embedded-postgres` (dev) | Base PostgreSQL locale sans installation |
 | `tsx` (dev) | Exécution des scripts TypeScript |
 | `@types/node` passé en `^24` | Aligné sur Node 24 (exigé par Vitest 5) |
 
@@ -138,7 +139,7 @@ Aucune bibliothèque d'interface, d'icônes ou d'animation.
 
 ## 7. Base de données
 
-**PostgreSQL managé (Neon) + Drizzle ORM** ; hébergement **Vercel**. En local : PGlite exposé par `pglite-server` (même pilote, même SQL).
+**PostgreSQL managé (Neon) + Drizzle ORM** ; hébergement **Vercel**. En local : PostgreSQL embarqué (`npm run db:local`).
 
 | Critère | MySQL | SQLite | **PostgreSQL (Neon)** | Supabase |
 |---|---|---|---|---|
@@ -196,6 +197,12 @@ Aucune inscription publique. Premier compte créé en ligne de commande (`npm ru
 | 30/11/2026 | Nettoyage du starter autorisé (Geist, page d'exemple, SVG, DM Sans, Outfit) | Propriétaire |
 | 30/11/2026 | Documentation regroupée dans `app/docs/` | Propriétaire |
 | 30/11/2026 | `@types/node` passé de `^20` à `^24` (prérequis Vitest 5, cohérent avec Node 24) | Technique |
+| 01/12/2026 | PostgreSQL embarqué remplace PGlite en local | Technique |
+| 01/12/2026 | Lanceur de tests de Node remplace Vitest (contrôle d’application Windows) | Technique |
+| 01/12/2026 | Photos téléversées depuis l’administration, stockées en base (table `media`) | Technique |
+| 01/12/2026 | Laiton ajusté de `#8A6A32` à `#80612C` (contraste) | Design |
+| 01/12/2026 | PDF au format 4:5 (8 × 10 in), identique à l’affiche | Design |
+| 01/12/2026 | Lots A à D réalisés et testés en local ; mise en ligne à faire ([bilan](09-bilan.md)) | Suivi |
 
 ## 13. Risques et mesures
 

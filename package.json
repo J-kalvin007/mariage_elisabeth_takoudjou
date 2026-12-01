@@ -4,13 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "dev:local": "pglite-server --db=.data/pglite --port=5433 --max-connections=8 --include-database-url --run \"next dev\"",
-    "db:local": "pglite-server --db=.data/pglite --port=5433 --max-connections=8",
+    "db:local": "tsx scripts/db-local.ts",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "tsx scripts/test.ts",
     "test:e2e": "playwright test",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx scripts/migrate.ts",
@@ -18,7 +17,8 @@
     "admin:create": "tsx scripts/admin-create.ts",
     "images": "tsx scripts/images.ts",
     "poster:render": "tsx scripts/render-poster.ts",
-    "vercel-build": "npm run db:migrate && npm run db:seed && next build"
+    "vercel-build": "npm run db:migrate && npm run db:seed && next build",
+    "charte": "tsx scripts/brand-book.ts"
   },
   "dependencies": {
     "@node-rs/argon2": "^2.2.2",
@@ -32,8 +32,6 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@electric-sql/pglite": "^0.6.1",
-    "@electric-sql/pglite-socket": "^0.3.1",
     "@playwright/test": "^1.65.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^24.19.4",
@@ -41,12 +39,12 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "drizzle-kit": "^0.31.11",
+    "embedded-postgres": "18.7.0-beta.19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.15",
-    "typescript": "^5",
-    "vitest": "^5.1.2"
+    "typescript": "^5"
   },
   "engines": {
     "node": ">=22.12"

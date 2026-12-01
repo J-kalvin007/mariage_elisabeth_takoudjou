@@ -8,6 +8,20 @@
       "when": 1796049646839,
       "tag": "0000_init",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796114906059,
+      "tag": "0001_media",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796118895318,
+      "tag": "0002_error_events",
+      "breakpoints": true
     }
   ]
 }

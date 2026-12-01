@@ -49,12 +49,12 @@ export function Poster({ settings: s, print = false, priority = false, className
             style={{ objectPosition: "50% 30%" }}
           />
         </div>
-        <Sprig className="absolute text-ceremonie" style={{ left: "0.4em", top: "73em", width: "19em", height: "19em" }} strokeWidth={1.25} />
+        <Sprig className="absolute text-ceremonie" style={{ left: "-2.4em", top: "80.5em", width: "15em", height: "15em" }} strokeWidth={1.4} />
 
         {/* Colonne de texte */}
         <div className="absolute flex flex-col items-start" style={{ left: "54em", right: "5.5em", top: "8em" }}>
-          <LogoSymbol className="text-nuit" accent="#80612C" style={{ width: "9.5em", height: "9.5em", marginLeft: "-1.6em" }} />
-          <p className="font-medium uppercase text-laiton" style={{ fontSize: "1.42em", letterSpacing: "0.3em", lineHeight: 1.7, marginTop: "1.4em" }}>
+          <LogoSymbol className="text-nuit" accent="#80612C" style={{ width: "15em", height: "15em", marginLeft: "-2.6em", marginTop: "-2.5em" }} />
+          <p className="font-medium uppercase text-laiton" style={{ fontSize: "1.42em", letterSpacing: "0.3em", lineHeight: 1.7, marginTop: "0.2em" }}>
             Invitation au
             <br />
             {s.ceremonyTitle}

@@ -83,7 +83,10 @@ async function main() {
   }
 }
 
-main().catch((error) => {
-  console.error("✗", error instanceof Error ? error.message : error);
-  process.exit(1);
-});
+main()
+  // The prompts keep stdin open: exit explicitly once the work is done.
+  .then(() => process.exit(0))
+  .catch((error) => {
+    console.error("✗", error instanceof Error ? error.message : error);
+    process.exit(1);
+  });

@@ -28,7 +28,8 @@ function smtpTransporter(): Transporter | null {
       connectionTimeout: 10_000,
       greetingTimeout: 10_000,
       socketTimeout: 20_000,
-      requireTLS: !e.SMTP_SECURE,
+      // STARTTLS is mandatory, except towards a local test server.
+      requireTLS: !e.SMTP_SECURE && !["127.0.0.1", "localhost"].includes(e.SMTP_HOST),
     });
   }
   return transporter;

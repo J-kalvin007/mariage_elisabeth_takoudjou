@@ -40,6 +40,7 @@ const nextConfig: NextConfig = {
   /* config options here */
   experimental: {
     agentFeedback: true,
+    serverActions: { bodySizeLimit: "4mb" },
   },
   cacheComponents: true,
   partialPrefetching: true,
@@ -65,6 +66,8 @@ const nextConfig: NextConfig = {
     "/api/invitation/pdf": privateFiles,
     "/admin/invites": privateFiles,
     "/admin/invites/[id]": privateFiles,
+    "/admin": privateFiles,
+    "/api/admin/affiche": privateFiles,
   },
   async headers() {
     return [

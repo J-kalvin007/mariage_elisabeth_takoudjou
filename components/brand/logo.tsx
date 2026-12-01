@@ -9,13 +9,16 @@ type SymbolProps = {
   title?: string;
   /** Accent colour of the mandorla outline; defaults to currentColor. */
   accent?: string;
+  /** Cropped to the circles with heavier strokes, for horizontal lockups. */
+  tight?: boolean;
 };
 
 /** Symbole « La Mandorle » : deux cercles, leur intersection, le monogramme. */
-export function LogoSymbol({ className, style, compact = false, title, accent }: SymbolProps) {
+export function LogoSymbol({ className, style, compact = false, title, accent, tight = false }: SymbolProps) {
+  const w = tight ? 1.6 : 1;
   return (
     <svg
-      viewBox={compact ? "38 30 44 60" : SYMBOL_VIEWBOX}
+      viewBox={compact ? "38 30 44 60" : tight ? "13 28 94 64" : SYMBOL_VIEWBOX}
       className={className}
       style={style}
       role={title ? "img" : undefined}
@@ -26,9 +29,9 @@ export function LogoSymbol({ className, style, compact = false, title, accent }:
       strokeLinecap="square"
     >
       {!compact &&
-        CIRCLES.map((c) => <circle key={c.cx} cx={c.cx} cy={c.cy} r={c.r} strokeWidth={0.9} opacity={0.55} />)}
-      <path d={MANDORLA_PATH} strokeWidth={compact ? 2.2 : 1.3} stroke={accent ?? "currentColor"} />
-      <path d={MONOGRAM_PATH} strokeWidth={compact ? 2.4 : 1.5} />
+        CIRCLES.map((c) => <circle key={c.cx} cx={c.cx} cy={c.cy} r={c.r} strokeWidth={0.9 * w} opacity={0.6} />)}
+      <path d={MANDORLA_PATH} strokeWidth={compact ? 2.2 : 1.3 * w} stroke={accent ?? "currentColor"} />
+      <path d={MONOGRAM_PATH} strokeWidth={compact ? 2.4 : 1.5 * w} />
     </svg>
   );
 }
@@ -57,7 +60,7 @@ export function Logo({ names, date, orientation = "horizontal", className = "", 
   }
   return (
     <div className={`flex items-center gap-[0.75em] ${className}`}>
-      <LogoSymbol className="h-[2.6em] w-[2.6em] shrink-0" accent={accent} />
+      <LogoSymbol tight className="h-[2.5em] w-[3.7em] shrink-0" accent={accent} />
       <span aria-hidden className="h-[2.1em] w-px bg-current opacity-35" />
       <span className="flex flex-col leading-none">
         <span className="text-[0.95em] font-light uppercase tracking-[0.28em]">{names}</span>

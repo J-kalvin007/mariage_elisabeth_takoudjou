@@ -1,12 +1,11 @@
 import "server-only";
 import { and, eq, gt, sql } from "drizzle-orm";
 import { cookies } from "next/headers";
+import { GUEST_COOKIE } from "@/lib/cookies";
 import { generateToken, hashToken } from "./crypto";
 import { db, schema } from "./db";
 import { isProduction } from "./env";
 
-/** `__Host-` prefix: cookie bound to this exact host, HTTPS only, path "/". */
-export const GUEST_COOKIE = isProduction ? "__Host-wedding-guest" : "wedding-guest";
 
 /** Personal links stay valid until ~6 months after the ceremony. */
 const TOKEN_TTL_MS = 1000 * 60 * 60 * 24 * 200;

@@ -73,7 +73,7 @@ body {
   }
 
   /* Surtitre : Poppins Medium, capitales espacées, laiton. */
-  .overline {
+  .surtitre {
     font-size: 0.72rem;
     line-height: 1.2;
     font-weight: 500;
@@ -82,8 +82,7 @@ body {
     color: var(--color-laiton);
   }
 
-  .on-dark .overline,
-  .overline-light {
+  .on-dark .surtitre {
     color: var(--color-champagne);
   }
 
@@ -299,4 +298,337 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ==========================================================================
+   Ouverture « Les deux moitiés » — chronologie 4,4 s, CSS uniquement
+   ========================================================================== */
+
+html[data-intro="seen"] .intro {
+  display: none;
+}
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--color-ivoire);
+  animation: intro-leave 0.6s var(--ease-sortie) 3.8s forwards;
+}
+
+.intro-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.intro-frame {
+  position: relative;
+  width: min(92vw, 30rem, 52dvh);
+  aspect-ratio: 3 / 4;
+  animation: intro-fade 0.5s ease-out both;
+}
+
+.intro-half {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+/* Tracé relevé sur la photo (756 × 1008) ; recouvrement de 0,15 % sans couture. */
+.intro-half-left {
+  clip-path: polygon(0 0, 46.71% 0, 46.71% 58.53%, 43.8% 62.3%, 35.6% 65.48%, 37.72% 69.94%, 39.83% 74.01%, 44.46% 78.37%, 45.78% 100%, 0 100%);
+  animation: intro-from-left 1.8s var(--ease-mandorle) 0.2s both;
+}
+
+.intro-half-right {
+  clip-path: polygon(46.56% 0, 100% 0, 100% 100%, 45.63% 100%, 44.31% 78.37%, 39.68% 74.01%, 37.57% 69.94%, 35.45% 65.48%, 43.65% 62.3%, 46.56% 58.53%);
+  animation: intro-from-right 1.8s var(--ease-mandorle) 0.2s both;
+}
+
+.intro-color {
+  animation: intro-fade 0.8s ease-in 1.95s both;
+}
+
+.intro-signature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1.25rem;
+  text-align: center;
+  animation: intro-rise 0.7s var(--ease-mandorle) 2.5s both;
+}
+
+.intro-sprig {
+  position: absolute;
+  width: min(38vw, 12rem);
+  height: min(38vw, 12rem);
+  color: var(--color-ceremonie);
+  pointer-events: none;
+}
+
+.intro-sprig-left {
+  left: max(-4.5rem, calc(50% - 50vw));
+  bottom: 7rem;
+}
+
+.intro-sprig-right {
+  right: max(-4.5rem, calc(50% - 50vw));
+  top: -2rem;
+  scale: -1 -1;
+}
+
+.intro-sprig .sprig-stem,
+.intro-sprig .sprig-leaf {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: intro-draw 0.9s ease-out 2.05s forwards;
+}
+
+.intro-sprig .sprig-leaf {
+  animation-delay: calc(2.2s + var(--i) * 0.07s);
+  animation-duration: 0.6s;
+}
+
+.intro-sprig .sprig-flower {
+  animation: intro-fade 0.5s ease-out 2.9s both;
+}
+
+.intro-skip {
+  position: absolute;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  min-height: 2.75rem;
+  padding: 0.5rem 1.1rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-nuit);
+  background: var(--color-porcelaine);
+  border: 1px solid var(--color-ligne);
+  cursor: pointer;
+}
+
+@keyframes intro-from-left {
+  from {
+    transform: translateX(-62%);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes intro-from-right {
+  from {
+    transform: translateX(62%);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes intro-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes intro-leave {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Mouvement réduit : photo en couleur et logo, fondu de sortie, aucun déplacement. */
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    animation-delay: 1.4s;
+  }
+  .intro-frame,
+  .intro-half,
+  .intro-color,
+  .intro-signature,
+  .intro-sprig * {
+    animation-delay: 0s !important;
+  }
+}
+
+/* ==========================================================================
+   Enveloppe d'invitation — 1,5 s : rabat (0,6 s) puis sortie de la carte
+   ========================================================================== */
+
+.envelope {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 100 / 68;
+  margin-top: 28%;
+  perspective: 1200px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.envelope:disabled {
+  cursor: default;
+}
+
+.envelope > span {
+  position: absolute;
+  display: block;
+}
+
+.envelope-back {
+  inset: 0;
+  background: #17213f;
+}
+
+.envelope-letter {
+  left: 6%;
+  right: 6%;
+  top: 6%;
+  height: 88%;
+  z-index: 1;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 5%;
+  background: var(--color-porcelaine);
+  color: var(--color-nuit);
+  transition: transform 0.85s var(--ease-mandorle) 0.6s;
+  container-type: inline-size;
+}
+
+.envelope-letter-names {
+  font-size: 7cqw;
+  font-weight: 300;
+  margin-top: 1cqw;
+}
+
+.envelope-letter-date {
+  font-size: 2.8cqw;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  color: var(--color-laiton);
+  margin-top: 1.4cqw;
+}
+
+.envelope-pocket {
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.envelope-pocket svg,
+.envelope-flap svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.envelope-flap {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 64.7%; /* 44 / 68 */
+  z-index: 3;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.6s var(--ease-sortie),
+    z-index 0s linear 0.3s;
+}
+
+.envelope-seal {
+  left: 50%;
+  top: 64.7%;
+  z-index: 4;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 18%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-nuit);
+  border: 1px solid var(--color-champagne);
+  translate: -50% -50%;
+  transition: opacity 0.25s;
+}
+
+.envelope:hover:not(:disabled) .envelope-flap {
+  transform: rotateX(14deg);
+}
+
+.envelope.is-opening .envelope-flap {
+  transform: rotateX(178deg);
+  z-index: 0;
+}
+
+.envelope.is-opening .envelope-seal {
+  opacity: 0;
+}
+
+.envelope.is-opening .envelope-letter {
+  transform: translateY(-46%);
+}
+
+.envelope-card-in {
+  animation: card-in 0.6s var(--ease-mandorle) both;
+}
+
+.envelope-card-in:focus {
+  outline: none;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(-1.5rem) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Nervures des feuilles : masquées tant que le rameau n'est pas dessiné. */
+.intro-sprig g > path:not(.sprig-leaf) {
+  animation: intro-fade 0.5s ease-out 2.7s both;
 }

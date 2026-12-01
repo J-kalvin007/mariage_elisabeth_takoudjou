@@ -14,8 +14,6 @@ export type TableView = {
   seats: SeatView[];
 };
 
-/** Room coordinate system shared by the public plan and the admin editor. */
-export const ROOM = { width: 1000, height: 640 } as const;
 
 /**
  * Public plan: availability only. Names of other guests are never exposed;

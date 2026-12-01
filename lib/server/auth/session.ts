@@ -2,6 +2,8 @@ import "server-only";
 import { and, eq, gt, lt, or, sql } from "drizzle-orm";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
+import { ADMIN_COOKIE } from "@/lib/cookies";
 import { audit } from "../audit";
 import { generateToken, hashToken } from "../crypto";
 import { db, schema } from "../db";
@@ -9,7 +11,6 @@ import { isProduction } from "../env";
 import { rateLimit } from "../rate-limit";
 import { verifyPassword } from "./password";
 
-export const ADMIN_COOKIE = isProduction ? "__Host-wedding-admin" : "wedding-admin";
 
 const ABSOLUTE_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 jours
 const IDLE_TTL_MS = 1000 * 60 * 60 * 8; // 8 heures d'inactivité
@@ -73,6 +74,8 @@ export async function login(email: string, password: string, ip: string): Promis
 export async function currentAdmin(): Promise<AdminIdentity | null> {
   const token = (await cookies()).get(ADMIN_COOKIE)?.value;
   if (!token || token.length > 100) return null;
+  // Session expiry depends on the clock: never evaluate it during a prerender.
+  await connection();
   const idleLimit = new Date(Date.now() - IDLE_TTL_MS);
   const [row] = await db()
     .select({
